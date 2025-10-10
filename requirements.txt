@@ -1,0 +1,9 @@
+spacy~=3.8.7
+vaderSentiment~=3.3.2
+transformers
+torch
+ollama
+pandas~=2.3.3
+numpy
+pyabsa~=2.4.2
+textblob~=0.19.0
