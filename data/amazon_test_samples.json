@@ -1,0 +1,98 @@
+{
+  "simple_cases_amazon": [
+    {
+      "id": "simple_123910",
+      "text": "Of the three types of Annie's I have tried, these are by far the best. I get two meals per box and add a can of tuna with it. As mentioned by another satisfied customer, add the cheese to the milk first and then add the noodles.",
+      "score": 5,
+      "category": "simple"
+    },
+    {
+      "id": "simple_126256",
+      "text": "I tried this when my usually not picky eater cat quit eating for a week.  He loved it!  Now, he likes it mashed up and mixed with water to make a nice gravy.  His skin and hair are so much softer than just using dry food, so he gets both now and is a happy camper!",
+      "score": 5,
+      "category": "simple"
+    },
+    {
+      "id": "simple_74870",
+      "text": "My dog seems to know when it about noon and time to \"brush his teeth!\" He does vertical jumps until that little green toothbrush comes out of the container!",
+      "score": 5,
+      "category": "simple"
+    },
+    {
+      "id": "simple_489032",
+      "text": "This product was hard to find in our local grocery store. We enjoy the taste of French Vanilla, and at a great price.",
+      "score": 5,
+      "category": "simple"
+    },
+    {
+      "id": "simple_468335",
+      "text": "I have been looking for the Wyler's Light Raspberry locally for a long time and was happy to see it available on here. Smooth transaction and everything was as described.",
+      "score": 5,
+      "category": "simple"
+    }
+  ],
+  "complex_cases_amazon": [
+    {
+      "id": "complex_311999",
+      "text": "These sat in my pantry for a while because I was afraid to try them and be disappointed. Thankfully I wasn't. It's nice to have a crunchy snack that fills me up. Will buy more of these soon!",
+      "score": 5,
+      "category": "complex"
+    },
+    {
+      "id": "complex_243892",
+      "text": "Bought the nacho chips regularly for my kids but the last delivery came and there was not a non-GMO label on the package anymore, they still use organic corn but use non organic canola oil and any non organic canola is most likely Genetically Modified, which is something I do not want in my body.  Will not buy this product again.",
+      "score": 1,
+      "category": "complex"
+    },
+    {
+      "id": "complex_397113",
+      "text": "All of the Hawaiian Sun drinks are great!  I have always loved them when I go to Hawaii and am always disappointed when I return home and am unable to find them for sale at a price that isn't ridiculous. Not only are the drinks great, but so is the price.  I believe the price per can is only a few cents more than you would pay when in Hawaii.  If you love going to Hawaii, this drink will take you right back to the beach with the first sip!",
+      "score": 5,
+      "category": "complex"
+    },
+    {
+      "id": "complex_261736",
+      "text": "I read the reviews and was dubious but my dog had stopped walking up the stairs and not jumping on the chaise to sleep at night. I started Zuke's Hip Action  a little over 2 weeks ago. Yesterday for the first time in months she came upstairs during the day while I work in my office. And today she jumped on the chaise for a nap.  I figure there is no placebo effects for animals so that can't be it. The treats must have had an effect on her mobility and pain. I will be a repeat customer.",
+      "score": 5,
+      "category": "complex"
+    },
+    {
+      "id": "complex_467156",
+      "text": "This produces some decent clouds once it gets going. the only issue i had with it was that the flavor wasn't that strong. you can definitely taste the lime in it but its just a small amount of flavor. my session lasted for about an hour i could of gone longer but i was tired and wanted t go to bed.",
+      "score": 3,
+      "category": "complex"
+    }
+  ],
+  "edge_cases_amazon": [
+    {
+      "id": "edge_85110",
+      "text": "I couldn't find whole wheat pastry flour in my local store. Bummer, because I had just gotten a new baking book where most of the recipes called for this kind of flour...!<br /><br />Love that this is organic and that it comes with the \"subscribe & save\" option!",
+      "score": 5,
+      "category": "edge"
+    },
+    {
+      "id": "edge_328818",
+      "text": "After ordering the \"Stuffed Italian Breads\" from Pittman and Davis<br />for the past 25 years, each Christmas, I came across what seemed to be \"the same\" type<br />of product at a far lower price.<br />We really were disappointed!  While it was good, the P&D one is GREAT.<br />I guess the adage of \"you get what you pay for\" is true and it will be back to the Pittman and Davis one next year, regardless of the cost.",
+      "score": 3,
+      "category": "edge"
+    },
+    {
+      "id": "edge_242093",
+      "text": "I like this muscle recovery beverage after the end of a workout (I do an hour-plus 6 days a week, cardio and weight training), because after working out, I find I have kind of a panicky feeling, because I'm hungry.  I don't really know how much someone like me needs a fancy muscle recovery beverage, but the reGen beverage definitely helps get rid of that so-hungry-I'm-panicking feeling.  The taste is pretty good for this kind of beverage.  It reminds me of a Hunt's Snack-Pack Chocolate Pudding, just thinned a little.  And I really mean a little  You want to shake this stuff up good, because it's thick.  I'm a little conflicted on the 200 calories per serving, though.  I've read that if you drink some chocolate milk made with skim milk, that's a good post-workout drink, too, costing less calories than this one does.  But this is shelf-stable, easily portable, and for this kind of beverage, tasty.  If you're in the market for this kind of beverage, this one's a good pick!",
+      "score": 4,
+      "category": "edge"
+    },
+    {
+      "id": "edge_131678",
+      "text": "These come in plastic containers and not glass which was a plus for me as they are easy to transport without the risk of breaking.  My daughter loved the taste, I guess because it is fairly sweet tasting.",
+      "score": 5,
+      "category": "edge"
+    },
+    {
+      "id": "edge_335059",
+      "text": "I make  iced green tea because I find drinking water bearable rather than enjoyable. And green tea is healthier than other non-water beverages, but I don't love green tea, either. So I've tried various flavored green teas, and the fruit-flavored ones usually result in a sort of sicky-sweet fruitiness mixed with the dirt flavor of green tea. This one, however, is the most tolerably-flavored green tea I've found so far, almost enjoyable, even.",
+      "score": 5,
+      "category": "edge"
+    }
+  ]
+}

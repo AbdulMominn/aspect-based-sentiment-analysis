@@ -1,13 +1,16 @@
 from dataclasses import dataclass
-from typing import List,Tuple
+from typing import List, Tuple, Optional
+
 
 @dataclass
 class AspectSentiment:
-    aspect:str
-    sentiment:str
-    confidence:float
-    text_span:Tuple[int,int] | None = None
+    aspect: str  
+    sentiment: str 
+    confidence: float  
+    text_span: Optional[Tuple[int, int]] = None 
 
-class ABSAnalyzer:
-    def analyze(self,text:str)->List[AspectSentiment]:
+
+class ABSAAnalyzer:
+
+    def analyze(self, text: str) -> List[AspectSentiment]:
         raise NotImplementedError
