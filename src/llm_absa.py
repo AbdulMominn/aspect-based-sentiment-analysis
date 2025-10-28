@@ -4,7 +4,7 @@ import json
 
 from sympy import false
 
-from .base import ABSAAnalyzer, AspectSentiment
+from src.base import ABSAAnalyzer, AspectSentiment
 
 from ollama import chat
 
@@ -85,7 +85,28 @@ if __name__ == "__main__":
     analyzer = LLMABSAAnalyzer()
     text = "The pizza was delicious but the service was not good. The ambiance is okay."
     aspects = ["pizza", "service", "ambiance"]
-    output = analyzer.analyze(text, aspects)
+    few_shot_examples = [
+        {
+            "text": "The pasta was good.",
+            "labels": [{"aspect": "pasta", "sentiment": "positive", "confidence": 0.9}]
+        },
+        {
+            "text": "The laptop’s screen is stunning, but the battery life is disappointing and the keyboard feels cheap.",
+            "labels": [
+                {"aspect": "screen", "sentiment": "positive", "confidence": 0.9},
+                {"aspect": "battery life", "sentiment": "negative", "confidence": 0.85},
+                {"aspect": "keyboard", "sentiment": "negative", "confidence": 0.8}
+            ]
+        },
+        {
+            "text": "Oh fantastic, my flight got delayed again. Just what I needed.",
+            "labels": [
+                {"aspect": "flight", "sentiment": "negative", "confidence": 0.9}
+            ]
+        }
+
+    ]
+    output = analyzer.analyze(text, aspects, few_shot_examples)
 
     print("Aspect-based Results:")
     for r in output:

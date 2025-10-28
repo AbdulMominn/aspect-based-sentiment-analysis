@@ -98,7 +98,22 @@ class TestLLMABSA(unittest.TestCase):
             {
                 "text": "The pasta was good.",
                 "labels": [{"aspect": "pasta", "sentiment": "positive", "confidence": 0.9}]
+            },
+            {
+                "text": "The laptop’s screen is stunning, but the battery life is disappointing and the keyboard feels cheap.",
+                "labels": [
+                    {"aspect": "screen", "sentiment": "positive", "confidence": 0.9},
+                    {"aspect": "battery life", "sentiment": "negative", "confidence": 0.85},
+                    {"aspect": "keyboard", "sentiment": "negative", "confidence": 0.8}
+                ]
+            },
+            {
+                "text": "Oh fantastic, my flight got delayed again. Just what I needed.",
+                "labels": [
+                    {"aspect": "flight", "sentiment": "negative", "confidence": 0.9}
+                ]
             }
+
         ]
         prompt = self.analyzer.build_prompt(text, few_shot_examples=examples)
 

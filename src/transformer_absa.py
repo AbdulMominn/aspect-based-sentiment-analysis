@@ -5,7 +5,7 @@ import spacy
 import torch
 from transformers import AutoModelForSequenceClassification, AutoTokenizer, pipeline
 
-from .base import ABSAAnalyzer, AspectSentiment
+from src.base import ABSAAnalyzer, AspectSentiment
 
 """
 HuggingFace-based ABSA analyzer (Method 1).
