@@ -95,29 +95,45 @@ class TestLLMABSA(unittest.TestCase):
     def test_build_prompt_with_few_shot(self):
         text = "The pizza was great."
         examples = [
+            # Simple
             {
-                "text": "The pasta was good.",
-                "labels": [{"aspect": "pasta", "sentiment": "positive", "confidence": 0.9}]
-            },
-            {
-                "text": "The laptop’s screen is stunning, but the battery life is disappointing and the keyboard feels cheap.",
+                "text": "The coffee was perfect and served hot.",
                 "labels": [
-                    {"aspect": "screen", "sentiment": "positive", "confidence": 0.9},
-                    {"aspect": "battery life", "sentiment": "negative", "confidence": 0.85},
-                    {"aspect": "keyboard", "sentiment": "negative", "confidence": 0.8}
+                    {"aspect": "coffee", "sentiment": "positive", "confidence": 0.95}
                 ]
             },
+
+            # Complex - multiple aspects
             {
-                "text": "Oh fantastic, my flight got delayed again. Just what I needed.",
+                "text": "The phone’s camera is amazing, but the battery drains too quickly and the speakers are mediocre.",
                 "labels": [
-                    {"aspect": "flight", "sentiment": "negative", "confidence": 0.9}
+                    {"aspect": "camera", "sentiment": "positive", "confidence": 0.9},
+                    {"aspect": "battery", "sentiment": "negative", "confidence": 0.85},
+                    {"aspect": "speakers", "sentiment": "negative", "confidence": 0.8}
+                ]
+            },
+
+            # Edge - Sarcastic
+            {
+                "text": "Wonderful, the printer jammed again right before the deadline.",
+                "labels": [
+                    {"aspect": "printer", "sentiment": "negative", "confidence": 0.9}
+                ]
+            },
+
+            # Medium complexity - mixed sentiments
+            {
+                "text": "The hotel room was spacious but the Wi-Fi barely worked, and the towels were rough.",
+                "labels": [
+                    {"aspect": "room", "sentiment": "positive", "confidence": 0.9},
+                    {"aspect": "Wi-Fi", "sentiment": "negative", "confidence": 0.85},
+                    {"aspect": "towels", "sentiment": "negative", "confidence": 0.8}
                 ]
             }
-
         ]
         prompt = self.analyzer.build_prompt(text, few_shot_examples=examples)
 
-        self.assertIn("pasta", prompt)
+        self.assertIn("pizza", prompt)
         self.assertIn("Example", prompt)
 
 
