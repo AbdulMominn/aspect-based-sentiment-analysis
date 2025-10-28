@@ -4,12 +4,12 @@ import json
 
 from sympy import false
 
-from src.base import ABSAnalyzer, AspectSentiment
+from .base import ABSAAnalyzer, AspectSentiment
 
 from ollama import chat
 
-class LLMABSAAnalyzer(ABSAnalyzer):
-    def __init__(self, model_name:str = "gemma3"):
+class LLMABSAAnalyzer(ABSAAnalyzer):
+    def __init__(self, model_name:str = "llama3"):
         self.model_name = model_name
 
     def build_prompt(self, text: str, aspects= None, few_shot_examples: Optional[List[dict]] = None) -> str:
@@ -28,7 +28,7 @@ class LLMABSAAnalyzer(ABSAnalyzer):
                 few_shot_input += "\n\nExample review:\n"
                 few_shot_input += ex["text"] + "\n"
                 few_shot_input += "Example output:\n"
-                few_shot_input += json.dumps(ex["labels"], ensure_ascii=False) + "\n"  # json.dumps takes a Python object (like a list or dictionary) and converts it into a JSON-formatted string.
+                few_shot_input += json.dumps(ex["labels"], ensure_ascii=False) + "\n"  
                 """
                 ensure_ascii=False tells Python:
                 “Don’t escape non-English letters — keep them as they are.”
@@ -38,7 +38,7 @@ class LLMABSAAnalyzer(ABSAnalyzer):
         aspect_part = ""
         if aspects:
             aspect_part = (
-                    "Only evaluate the following aspects (label each): " + ", ".join(aspects) + "." # joins both aspects like food, service
+                    "Only evaluate the following aspects (label each): " + ", ".join(aspects) + "." 
             )
 
         prompt = (
@@ -50,21 +50,19 @@ class LLMABSAAnalyzer(ABSAnalyzer):
     def analyze(self, text: str, aspects=None, few_shot_examples: Optional[List[dict]] = None) -> List[AspectSentiment]:
 
 
-        prompt = self.build_prompt(text, aspects, few_shot_examples) # prompt building
+        prompt = self.build_prompt(text, aspects, few_shot_examples) 
         response = chat(self.model_name, messages=[{"role": "user", "content": prompt}], stream=False)
-        # above is a way to chat to the model as mentioned here -> https://github.com/ollama/ollama-python
 
         try:
             model_text = response["message"]["content"]
         except Exception:
-            if isinstance(response, str):  # checks if the returned output is a string or not
+            if isinstance(response, str):  
                 model_text = response
             else:
-                model_text = str(response) # converts to string if not
+                model_text = str(response) 
 
-# to verify if the model returned JSON output
         try:
-            if model_text.startswith("```json"): # i encountered an error where model was returning the output like that so had to remove the leading and ends ones
+            if model_text.startswith("```json"):
                 model_text = model_text[len("```json"):].strip()
             if model_text.endswith("```"):
                 model_text = model_text[:-3].strip()
@@ -75,12 +73,23 @@ class LLMABSAAnalyzer(ABSAnalyzer):
 
         results: List[AspectSentiment] = []
         for item in parsed:
-            aspect = item.get("aspect") or "unknown" # unknown assigned if no value from the system/model
-            sentiment = item.get("sentiment") or "unknown" # same as above for unknown
-            confidence = float(item.get("confidence", 1.0)) # 1.0 is there so that if the system doesn't provide us with a value default is going to be assigned
+            aspect = item.get("aspect") or "unknown" 
+            sentiment = item.get("sentiment") or "unknown" 
+            confidence = float(item.get("confidence", 1.0)) 
             results.append(AspectSentiment(aspect=aspect, sentiment=sentiment, confidence=confidence))
 
         return results
+
+
+if __name__ == "__main__":
+    analyzer = LLMABSAAnalyzer()
+    text = "The pizza was delicious but the service was not good. The ambiance is okay."
+    aspects = ["pizza", "service", "ambiance"]
+    output = analyzer.analyze(text, aspects)
+
+    print("Aspect-based Results:")
+    for r in output:
+        print(f"Aspect: {r.aspect:10} | Sentiment: {r.sentiment:8} | Confidence: {r.confidence}")
 
 
 

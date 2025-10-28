@@ -1,9 +1,26 @@
+# ---- Core NLP and Sentiment Libraries ----
 spacy~=3.8.7
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0.tar.gz
 vaderSentiment~=3.3.2
+textblob~=0.19.0
+pyabsa~=2.4.2
+
+# ---- Transformers and Deep Learning ----
 transformers
 torch
+sentencepiece
+protobuf
+tokenizers
+safetensors
+accelerate
+
+# ---- LLM and Integration ----
 ollama
+
+# ---- Data & Utilities ----
 pandas~=2.3.3
 numpy
-pyabsa~=2.4.2
-textblob~=0.19.0
+
+
+seaborn~=0.12.2
+matplotlib~=3.7.1
