@@ -1,144 +1,85 @@
-# Aspect-Based Sentiment Analysis Project
+# Aspect-Based Sentiment Analysis
 
-Three different approaches to Aspect-Based Sentiment Analysis: Lexicon-based, Transformer-based, and LLM-based methods.
+A Python project comparing lexicon, transformer and local language-model approaches to aspect-based sentiment analysis.
 
-**Example:**
-- Input: "The pizza was delicious but the service was terrible."
-- Output:
-  - Aspect: "pizza" → Sentiment: POSITIVE (confidence: 0.95)
-  - Aspect: "service" → Sentiment: NEGATIVE (confidence: 0.90)
+## Overview
 
-## Three Implementations
+Aspect-based sentiment analysis identifies sentiment about individual aspects of a text. This project provides three implementations with a common analysis interface.
 
-1. **Lexicon-based**: VADER + spaCy (Fast, offline, lightweight)
-2. **Transformer-based**: DeBERTa v3 (Balanced accuracy and speed)
-3. **LLM-based**: Ollama Llama3 (Highest quality, slower)
+## Approaches
 
-## Quick Start
+- Lexicon-based analysis uses VADER and spaCy.
+- Transformer-based analysis uses a DeBERTa ABSA model from Hugging Face.
+- LLM-based analysis uses a local model through Ollama.
 
-### 1. Installation
+The approaches have different dependencies and execution requirements. Evaluate them on the data relevant to your use case.
+
+## Technology stack
+
+- Python
+- spaCy and VADER
+- PyTorch and Hugging Face Transformers
+- Ollama
+- Jupyter notebooks
+
+## Setup
+
+Create a virtual environment from the repository root
 
 ```bash
-# Clone and navigate
-git clone <repository-url>
-cd sentiment_project
-
-# Create virtual environment
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-# source .venv/bin/activate     # Linux/Mac
-
-# Install dependencies
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
+pip install spacy vaderSentiment sympy
 python -m spacy download en_core_web_sm
 ```
 
-### 2. (Optional) Setup LLM Method
+The additional packages are imported by the source. On Windows, activate the environment using `.venv\Scripts\activate`.
 
-For LLM-based analysis:
-- Download Ollama from https://ollama.ai
-- Install Llama3 model:
+The transformer implementation downloads `yangheng/deberta-v3-base-absa-v1.1` when needed. For the LLM implementation, install Ollama and pull its default model
+
 ```bash
 ollama pull llama3
-ollama serve
 ```
 
-## How to Run
+## Usage
 
-### Run Tests
-
-```bash
-# Run all tests
-python run_tests.py
-
-# Or using pytest
-python -m pytest tests/test_absa.py -v
-```
-
-### Run Notebooks
-
-```bash
-# Start Jupyter
-jupyter notebook
-
-# Then open:
-# - notebooks/exploration.ipynb    → Data exploration and basic examples
-# - notebooks/comparison.ipynb     → Compare all 3 models with visualizations
-```
-
-**exploration.ipynb**: Test data exploration, basic functionality testing
-**comparison.ipynb**: Performance comparison on 15 Amazon reviews with charts and statistics
-
-## Basic Usage
-
-All three methods use the same API:
+For example, the lexicon implementation can be used from Python
 
 ```python
 from src.lexicon_absa import LexiconABSA
-from src.transformer_absa import PipelineConcept_ABSA
-from src.llm_absa import LLMABSAAnalyzer
 
-# Choose one
-analyzer = LexiconABSA()                    # Fast
-# analyzer = PipelineConcept_ABSA()         # Balanced
-# analyzer = LLMABSAAnalyzer()              # High quality
-
-# Analyze
-text = "The pizza was delicious but the service was terrible."
-results = analyzer.analyze(text)
-
-# Print results
-for r in results:
-    print(f"{r.aspect}: {r.sentiment} ({r.confidence:.2f})")
+analyzer = LexiconABSA()
+results = analyzer.analyze("The food was good but the service was slow.")
+print(results)
 ```
 
-## Project Structure
+The other implementations are in `src/transformer_absa.py` and `src/llm_absa.py`.
 
-```
-sentiment_project/
-├── src/
-│   ├── lexicon_absa.py      # Method 1: VADER + spaCy
-│   ├── transformer_absa.py  # Method 2: DeBERTa v3
-│   └── llm_absa.py          # Method 3: Ollama Llama3
-├── notebooks/
-│   ├── exploration.ipynb    # Data exploration
-│   └── comparison.ipynb     # Model comparison with charts
-├── data/
-│   └── amazon_test_samples.json    # 15 real Amazon reviews
-├── results/                 # Generated charts
-└── tests/
-    └── test_absa.py        # Unit tests
-```
+## Testing
 
-## Notebooks Overview
-
-### exploration.ipynb
-- Load and explore test data
-- Test basic functionality of each method
-- See example outputs
-- Quick start for understanding the API
-
-### comparison.ipynb
-- Compare all 3 methods on 15 Amazon reviews
-- Performance metrics and statistics
-- Sentiment distribution charts
-- Aspect extraction comparison
-- Execution time analysis
-- Model strengths/weaknesses
-
-Results are saved in `results/` folder as PNG charts.
-
-## Troubleshooting
-
-**spaCy model not found:**
 ```bash
-python -m spacy download en_core_web_sm
+python run_tests.py
 ```
 
-**Ollama connection error:**
+Some tests may require model downloads or a running Ollama instance. Review the tests before running them in an offline environment.
+
+## Notebooks
+
+The `notebooks/` directory includes exploration and comparison notebooks. Install Jupyter if needed and start it from the repository root
+
 ```bash
-ollama serve
+pip install jupyter
+jupyter notebook
 ```
 
-**Transformer model download:**
-First run will auto-download ~400MB model from HuggingFace.
+## Project structure
+
+```text
+src/         Analysis implementations and shared utilities
+tests/       Automated tests
+notebooks/   Exploration and comparison notebooks
+data/        Project data
+results/     Saved results
+run_tests.py Test runner
+```
